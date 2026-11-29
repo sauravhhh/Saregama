@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Saregama — Indipop Music Player</title>
 <meta name="description" content="Saregama — an Indipop music player.">
-<meta name="theme-color" content="#9e3350">
+<meta name="theme-color" content="#1DB954">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,35 +13,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fdf3f1;
-    --bg-soft: #fbe7e4;
-    --card: #fffaf8;
-    --ink: #4a2b33;
-    --ink-soft: #8a5a64;
-    --rose: #c14b63;
-    --rose-deep: #9e3350;
-    --rose-soft: #f3b8c4;
-    --gold: #c99a3f;
-    --line: #eccdd2;
-    --shadow: 0 18px 44px rgba(158, 51, 80, 0.16);
+    --bg: #f7fbf8;
+    --bg-soft: #e8f5ec;
+    --card: #ffffff;
+    --ink: #1a1a1a;
+    --ink-soft: #5f6b62;
+    --rose: #1DB954;
+    --rose-deep: #128a3d;
+    --rose-soft: #b8e6c6;
+    --gold: #1DB954;
+    --line: #d9e8dd;
+    --shadow: 0 18px 44px rgba(0, 0, 0, 0.12);
   }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body.dark {
-    --bg: #161013;
-    --bg-soft: #241a1e;
-    --card: #221619;
-    --ink: #f3e6e9;
-    --ink-soft: #c9a6ad;
-    --rose: #e2738c;
-    --rose-deep: #f08ba0;
-    --rose-soft: #3a232a;
-    --gold: #d4a94e;
-    --line: #3a2a2e;
+    --bg: #121212;
+    --bg-soft: #1a1a1a;
+    --card: #1e1e1e;
+    --ink: #ffffff;
+    --ink-soft: #b3b3b3;
+    --rose: #1DB954;
+    --rose-deep: #1ed760;
+    --rose-soft: #2a2a2a;
+    --gold: #1DB954;
+    --line: #2a2a2a;
     --shadow: 0 18px 44px rgba(0,0,0,.55);
   }
-  body.dark .seg button { background:#2e2126; color:var(--ink); border-color:var(--line); }
-  body.dark .track:hover, body.dark .track.active { background:#2e2126; }
-  body.dark .gear:hover, body.dark .cbtn:hover, body.dark .menu-btn:hover { background:#2e2126; }
+  body.dark .seg button { background:#2a2a2a; color:var(--ink); border-color:var(--line); }
+  body.dark .track:hover, body.dark .track.active { background:#2a2a2a; }
+  body.dark .gear:hover, body.dark .cbtn:hover, body.dark .menu-btn:hover { background:#2a2a2a; }
   body.dark .cover-wrap { box-shadow:0 10px 26px rgba(0,0,0,.5); }
   body.dark .lyrics-body a { color:var(--rose-deep); }
   html, body { height:100%; }
@@ -81,7 +81,7 @@
     display:flex; align-items:center; justify-content:center; touch-action:manipulation;
     transition:background .15s; z-index:5;
   }
-  .gear:hover { background:#fbe7e4; }
+  .gear:hover { background:#e8f5ec; }
   .menu-btn {
     position:absolute; top:14px; left:14px;
     border:none; background:none; cursor:pointer; color:var(--ink-soft);
@@ -89,7 +89,7 @@
     display:flex; align-items:center; justify-content:center; touch-action:manipulation;
     transition:background .15s; z-index:5; letter-spacing:2px;
   }
-  .menu-btn:hover { background:#fbe7e4; }
+  .menu-btn:hover { background:#e8f5ec; }
   .lyrics-btn {
     border:1.5px solid var(--rose); background:none; color:var(--rose-deep);
     font-size:13px; font-weight:700; font-family:inherit;
@@ -106,8 +106,8 @@
   .cover-wrap {
     position:absolute; left:0; top:0; width:190px; height:190px; z-index:2;
     border-radius:16px; overflow:hidden;
-    background:linear-gradient(135deg,#e2738c,#9e3350);
-    box-shadow:0 10px 26px rgba(158,51,80,.28);
+    background:linear-gradient(135deg,#1ed760,#128a3d);
+    box-shadow:0 10px 26px rgba(0,0,0,.25);
   }
   .cover-wrap img.cover { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; z-index:2; }
   .cover-fallback {
@@ -120,7 +120,7 @@
   @keyframes coverPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.025); } }
   .vinyl {
     position:absolute; border-radius:50%; z-index:1;
-    background: radial-gradient(circle, var(--rose) 0 17%, #d98a9b 17.5% 18.5%, #2b2226 19% 100%);
+    background: radial-gradient(circle, var(--rose) 0 17%, #8ed8a8 17.5% 18.5%, #2b2226 19% 100%);
     box-shadow: var(--shadow), inset 0 0 0 2px rgba(255,255,255,.06);
   }
   .vinyl::before {
@@ -177,7 +177,7 @@
     transition:background .15s, transform .1s; touch-action:manipulation;
   }
   .cbtn:active { transform:scale(.92); }
-  .cbtn:hover { background:#fbe7e4; }
+  .cbtn:hover { background:#e8f5ec; }
   .cbtn.small { font-size:17px; width:44px; height:44px; }
   .play {
     width:74px; height:74px; border-radius:50%; border:none; cursor:pointer;
@@ -213,8 +213,8 @@
     border:none; background:none; cursor:pointer; text-align:left;
     padding:9px 8px; border-radius:14px; transition:background .15s; touch-action:manipulation;
   }
-  .track:hover { background:#fbe7e4; }
-  .track.active { background:#fbe7e4; }
+  .track:hover { background:#e8f5ec; }
+  .track.active { background:#e8f5ec; }
   .track img { width:52px; height:39px; border-radius:8px; object-fit:cover; background:var(--rose-soft); flex-shrink:0; }
   .track .tinfo { flex:1; min-width:0; }
   .track .tname { font-size:15px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
