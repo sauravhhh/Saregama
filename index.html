@@ -26,6 +26,24 @@
     --shadow: 0 18px 44px rgba(158, 51, 80, 0.16);
   }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body.dark {
+    --bg: #161013;
+    --bg-soft: #241a1e;
+    --card: #221619;
+    --ink: #f3e6e9;
+    --ink-soft: #c9a6ad;
+    --rose: #e2738c;
+    --rose-deep: #f08ba0;
+    --rose-soft: #3a232a;
+    --gold: #d4a94e;
+    --line: #3a2a2e;
+    --shadow: 0 18px 44px rgba(0,0,0,.55);
+  }
+  body.dark .seg button { background:#2e2126; color:var(--ink); border-color:var(--line); }
+  body.dark .track:hover, body.dark .track.active { background:#2e2126; }
+  body.dark .gear:hover, body.dark .cbtn:hover, body.dark .menu-btn:hover { background:#2e2126; }
+  body.dark .cover-wrap { box-shadow:0 10px 26px rgba(0,0,0,.5); }
+  body.dark .lyrics-body a { color:var(--rose-deep); }
   html, body { height:100%; }
   body {
     font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -64,6 +82,21 @@
     transition:background .15s; z-index:5;
   }
   .gear:hover { background:#fbe7e4; }
+  .menu-btn {
+    position:absolute; top:14px; left:14px;
+    border:none; background:none; cursor:pointer; color:var(--ink-soft);
+    font-size:22px; width:38px; height:38px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; touch-action:manipulation;
+    transition:background .15s; z-index:5; letter-spacing:2px;
+  }
+  .menu-btn:hover { background:#fbe7e4; }
+  .lyrics-btn {
+    border:1.5px solid var(--rose); background:none; color:var(--rose-deep);
+    font-size:13px; font-weight:700; font-family:inherit;
+    padding:8px 16px; border-radius:20px; cursor:pointer; touch-action:manipulation;
+    margin-top:12px; transition:background .15s, color .15s;
+  }
+  .lyrics-btn:hover { background:var(--rose); color:#fff; }
   /* ---------- cover art + vinyl ---------- */
   .art-stage { position:relative; margin:4px auto 0; }
   .art-stage.mode-art { width:228px; height:228px; }
@@ -202,6 +235,37 @@
   .yt-link:hover { background:var(--rose); color:#fff; }
   .foot { margin-top:22px; font-size:12px; color:var(--ink-soft); text-align:center; opacity:.85; }
   #ytplayer, #ytplayer2 { position:absolute; width:1px; height:1px; left:-9999px; top:-9999px; opacity:0; pointer-events:none; }
+  /* ---------- lyrics + menu sheets ---------- */
+  .sheet-overlay {
+    display:none; position:fixed; inset:0; z-index:50;
+    background:rgba(74,43,51,.45); align-items:flex-end; justify-content:center;
+  }
+  .sheet-overlay.open { display:flex; }
+  .sheet-panel {
+    width:100%; max-width:440px; background:var(--card);
+    border-radius:26px 26px 0 0; padding:22px 22px 28px;
+    box-shadow:0 -12px 40px rgba(0,0,0,.2); animation:slideUp .3s ease;
+    text-align:left; max-height:82vh; display:flex; flex-direction:column;
+  }
+  .sheet-panel h2 {
+    font-family:"Playfair Display", Georgia, serif; font-size:22px; font-weight:700;
+    color:var(--ink); margin-bottom:4px;
+  }
+  .sheet-panel .sub { font-size:13px; color:var(--ink-soft); margin-bottom:14px; }
+  .lyrics-body {
+    flex:1; overflow-y:auto; white-space:pre-line; text-align:left;
+    font-size:15px; line-height:1.7; color:var(--ink); padding:4px 2px 12px;
+  }
+  .lyrics-body a { color:var(--rose-deep); font-weight:700; }
+  .menu-item {
+    display:flex; align-items:center; gap:12px; width:100%;
+    border:none; background:none; cursor:pointer; text-align:left;
+    font-size:16px; font-weight:700; font-family:inherit; color:var(--ink);
+    padding:13px 6px; border-bottom:1px solid var(--line); touch-action:manipulation;
+  }
+  .menu-item:last-of-type { border-bottom:none; }
+  .menu-item .mi-ico { font-size:19px; width:26px; text-align:center; color:var(--rose); }
+  .menu-item:active { opacity:.6; }
   /* ---------- settings ---------- */
   .settings-overlay {
     display:none; position:fixed; inset:0; z-index:50;
@@ -276,6 +340,7 @@
   <div class="brand"><img src="icon-192.png" alt=""> Saregama</div>
 
   <div class="card">
+    <button class="menu-btn" id="menuBtn" title="Menu" aria-label="Menu">&#8943;</button>
     <button class="gear" id="gearBtn" title="Settings" aria-label="Settings">&#9881;</button>
 
     <div class="art-stage mode-art" id="artStage">
@@ -304,6 +369,7 @@
     </div>
 
     <div class="status" id="status">Tap play to listen</div>
+    <button class="lyrics-btn" id="lyricsBtn">&#9834; Lyrics</button>
   </div>
 
   <div class="playlist-card">
@@ -315,6 +381,27 @@
   <a class="yt-link" id="ytLink" href="https://youtu.be/gJLVTKhTnog" target="_blank" rel="noopener">&#9654; Watch on YouTube</a>
 
   <div class="foot">Audio streams from YouTube &middot; Indipop</div>
+</div>
+
+<div class="sheet-overlay" id="lyricsOverlay">
+  <div class="sheet-panel">
+    <h2 id="lyricsTitle">Lyrics</h2>
+    <div class="sub" id="lyricsSub"></div>
+    <div class="lyrics-body" id="lyricsBody">Loading lyrics…</div>
+    <button class="close-btn" id="closeLyrics">Close</button>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="menuOverlay">
+  <div class="sheet-panel">
+    <h2>Menu</h2>
+    <div class="sub" id="menuSub"></div>
+    <button class="menu-item" id="menuLyrics"><span class="mi-ico">&#9834;</span> Lyrics</button>
+    <button class="menu-item" id="menuShare"><span class="mi-ico">&#8599;</span> Share this song</button>
+    <button class="menu-item" id="menuYoutube"><span class="mi-ico">&#9654;</span> Open on YouTube</button>
+    <button class="menu-item" id="menuSettings"><span class="mi-ico">&#9881;</span> Settings</button>
+    <button class="close-btn" id="closeMenu" style="margin-top:14px;">Close</button>
+  </div>
 </div>
 
 <div class="settings-overlay" id="settingsOverlay">
@@ -351,6 +438,14 @@
         <button data-a="vinyl">Vinyl</button>
         <button data-a="both">Both</button>
       </div>
+    </div>
+
+    <div class="set-row toggle-row">
+      <div>
+        <div class="tlabel">Dark mode</div>
+        <div class="tdesc">A darker theme for night listening.</div>
+      </div>
+      <button class="switch" id="darkSwitch" aria-label="Dark mode"></button>
     </div>
 
     <div class="set-row toggle-row">
@@ -467,6 +562,8 @@ var quality = read('quality', 'auto');
 var speed = parseFloat(read('speed', '1'));
 var autoplayNext = read('autoplay', 'on') === 'on';
 var artwork = read('artwork', 'art'); /* 'art' | 'vinyl' | 'both' */
+var darkMode = read('dark', 'off') === 'on';
+function applyTheme() { document.body.classList.toggle('dark', darkMode); }
 function vinylVisible() { return artwork === 'vinyl' || artwork === 'both'; }
 function applyArtwork() {
   var stage = document.getElementById('artStage');
@@ -541,6 +638,39 @@ function switchPlaylist(i) {
   renderPlTabs();
   loadSong(0, false);
 }
+
+/* ---------- lyrics ---------- */
+var lyricsCache = {};
+function primaryArtist(a) {
+  return a.split(',')[0].split(' ft.')[0].split(' feat.')[0].split(' & ')[0].trim();
+}
+function loadLyrics() {
+  var s = SONGS[current];
+  var body = document.getElementById('lyricsBody');
+  document.getElementById('lyricsTitle').textContent = s.title;
+  document.getElementById('lyricsSub').textContent = s.artist;
+  if (lyricsCache[s.id]) { body.textContent = lyricsCache[s.id]; return; }
+  body.textContent = 'Loading lyrics…';
+  var url = 'https://api.lyrics.ovh/v1/' + encodeURIComponent(primaryArtist(s.artist)) + '/' + encodeURIComponent(s.title);
+  var gUrl = 'https://www.google.com/search?q=' + encodeURIComponent(s.title + ' ' + s.artist + ' lyrics');
+  fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+    if (d && d.lyrics) { lyricsCache[s.id] = d.lyrics; body.textContent = d.lyrics; }
+    else { body.innerHTML = 'Lyrics not available for this song.<br><a href="' + gUrl + '" target="_blank" rel="noopener">Search lyrics on Google</a>'; }
+  }).catch(function () {
+    body.innerHTML = 'Could not load lyrics. Check your connection.<br><a href="' + gUrl + '" target="_blank" rel="noopener">Search lyrics on Google</a>';
+  });
+}
+function openLyrics() {
+  document.getElementById('lyricsOverlay').classList.add('open');
+  loadLyrics();
+}
+document.getElementById('lyricsBtn').addEventListener('click', openLyrics);
+document.getElementById('closeLyrics').addEventListener('click', function () {
+  document.getElementById('lyricsOverlay').classList.remove('open');
+});
+document.getElementById('lyricsOverlay').addEventListener('click', function (e) {
+  if (e.target === this) this.classList.remove('open');
+});
 
 /* ---------- playlist ---------- */
 function renderPlaylist() {
@@ -718,6 +848,7 @@ function markSeg(segId, attr, val) {
   btns.forEach(function (b) { b.classList.toggle('on', b.getAttribute(attr) === String(val)); });
 }
 function syncSettingsUI() {
+  document.getElementById('darkSwitch').classList.toggle('on', darkMode);
   markSeg('qualitySeg', 'data-q', quality);
   markSeg('speedSeg', 'data-r', speed);
   markSeg('artworkSeg', 'data-a', artwork);
@@ -759,13 +890,52 @@ document.querySelectorAll('#artworkSeg button').forEach(function (b) {
     markSeg('artworkSeg', 'data-a', artwork);
   });
 });
+document.getElementById('darkSwitch').addEventListener('click', function () {
+  darkMode = !darkMode;
+  store('dark', darkMode ? 'on' : 'off');
+  applyTheme();
+  this.classList.toggle('on', darkMode);
+});
 document.getElementById('autoplaySwitch').addEventListener('click', function () {
   autoplayNext = !autoplayNext;
   store('autoplay', autoplayNext ? 'on' : 'off');
   this.classList.toggle('on', autoplayNext);
 });
 
+/* ---------- menu ---------- */
+var menuOverlay = document.getElementById('menuOverlay');
+function openMenu() {
+  var s = SONGS[current];
+  document.getElementById('menuSub').textContent = s.title + ' · ' + s.artist;
+  menuOverlay.classList.add('open');
+}
+function closeMenu() { menuOverlay.classList.remove('open'); }
+document.getElementById('menuBtn').addEventListener('click', openMenu);
+document.getElementById('closeMenu').addEventListener('click', closeMenu);
+menuOverlay.addEventListener('click', function (e) { if (e.target === menuOverlay) closeMenu(); });
+document.getElementById('menuLyrics').addEventListener('click', function () { closeMenu(); openLyrics(); });
+document.getElementById('menuYoutube').addEventListener('click', function () {
+  closeMenu();
+  window.open('https://youtu.be/' + SONGS[current].id, '_blank');
+});
+document.getElementById('menuShare').addEventListener('click', function () {
+  closeMenu();
+  var s = SONGS[current];
+  var url = 'https://youtu.be/' + s.id;
+  var text = s.title + ' — ' + s.artist;
+  if (navigator.share) { navigator.share({ title: 'Saregama', text: text, url: url }).catch(function () {}); }
+  else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text + ' ' + url).then(function () { setStatus('Song link copied'); }).catch(function () {});
+  } else { window.open(url, '_blank'); }
+});
+document.getElementById('menuSettings').addEventListener('click', function () {
+  closeMenu();
+  syncSettingsUI();
+  overlay.classList.add('open');
+});
+
 applyArtwork();
+applyTheme();
 renderPlTabs();
 updateNowPlaying();
 if ('serviceWorker' in navigator) {
